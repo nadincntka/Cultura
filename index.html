@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CULTURA</title>
+
+  <!-- Workbench dari Google Fonts (cadangan kalau file font lokal belum ada di assets/fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Workbench&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=20261130">
+</head>
+<body data-view="home" data-theme="light">
+
+  <!-- Kursor custom -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- NAVIGASI -->
+  <header class="nav">
+    <a href="#" class="nav-link" data-nav="home"><span>Home</span></a>
+    <a href="#" class="logo" data-nav="home" aria-label="CULTURA, kembali ke Home">CULTURA</a>
+    <nav class="nav-right">
+      <a href="#" class="nav-link" data-nav="booth"><span>Booth</span></a>
+      <a href="#" class="nav-link" data-nav="contact"><span>Contact</span></a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== 1. HOME ========== -->
+    <section class="view is-active" id="view-home" data-theme="light">
+      <div class="orn-field" id="ornField" aria-hidden="true"></div>
+
+      <div class="island-stage" id="islandStage">
+        <img class="island-img" src="assets/svg/island.svg" alt="" draggable="false">
+        <div class="island-copy">
+          <h1>CULTURA</h1>
+          <p>CULTURA mengangkat keberagaman delapan etnis di Sumatera Utara melalui eksplorasi sejarah, identitas, dan warisan budaya. Setiap etnis memiliki cerita dan keunikan tersendiri yang menjadi bagian dari kekayaan budaya Sumatera Utara. Melalui CULTURA, mari mengenal lebih dekat keberagaman tersebut dan mengabadikannya dalam setiap potret.</p>
+          <a href="#" class="island-link" data-nav="booth">Booth
+            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. BOOTH (pilih suku) ========== -->
+    <section class="view" id="view-booth" data-theme="light">
+      <div class="booth-grid" id="boothGrid"></div>
+    </section>
+
+    <!-- ========== 3. DETAIL SUKU ========== -->
+    <section class="view" id="view-detail" data-theme="green">
+      <div class="detail">
+        <div class="detail-text">
+          <h2 id="dTitle"></h2>
+          <p id="dDesc"></p>
+        </div>
+
+        <!-- panel titik putih: miring, masuk dari sisi kanan, memudar ke bawah -->
+        <div class="detail-panel" id="dPanel">
+          <span class="crop panel-crop" id="dPanelBg"></span>
+          <div class="panel-orn" id="dOrn"></div>
+        </div>
+        <div class="detail-actions">
+          <button class="pill" id="btnBack" type="button"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+          <button class="pill" id="btnTry" type="button">Try here<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. KAMERA ========== -->
+    <section class="view" id="view-camera" data-theme="light">
+      <div class="cam-layout">
+        <div class="cam-main">
+          <div class="cam-clip" id="camClip">
+            <div class="cam-full" id="camFull">
+              <canvas id="camCanvas" width="1440" height="1024"></canvas>
+              <video id="camVideo" autoplay muted playsinline></video>
+              <div class="flash" id="flash"></div>
+            </div>
+            <div class="countdown" id="countdown" aria-live="assertive"></div>
+            <p class="cam-error" id="camError" hidden></p>
+          </div>
+          <p class="cam-caption" id="camCaption">Snap Your Culture!</p>
+
+          <div class="filters" id="filters">
+            <button type="button" class="filter is-active" data-filter="original"><span class="swatch sw-original"></span><em>Original</em></button>
+            <button type="button" class="filter" data-filter="bw"><span class="swatch sw-bw"></span><em>B&amp;W</em></button>
+            <button type="button" class="shutter" id="shutter" aria-label="Ambil foto"></button>
+            <button type="button" class="filter" data-filter="vintage"><span class="swatch sw-vintage"></span><em>Vintage</em></button>
+            <button type="button" class="filter" data-filter="dreamy"><span class="swatch sw-dreamy"></span><em>Dreamy</em></button>
+          </div>
+        </div>
+
+        <aside class="cam-side">
+          <button type="button" class="btn-white" id="btnCamBack">Back to Choose Frame</button>
+          <div class="thumbs" id="camThumbs"></div>
+          <p class="count" id="camCount"></p>
+          <button type="button" class="btn-white" id="btnRetake">Retake</button>
+          <button type="button" class="pill" id="btnCamNext">Next</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== 5. PILIH / SUSUN FOTO & VIDEO ========== -->
+    <section class="view" id="view-edit" data-theme="green">
+      <div class="edit-card">
+        <div class="edit-main">
+          <div class="tabs" role="tablist" id="editTabs">
+            <button type="button" class="tab is-active" data-mode="photo" role="tab">Photos</button>
+            <button type="button" class="tab" data-mode="video" role="tab">Videos</button>
+          </div>
+          <div class="edit-stage">
+            <div class="edit-canvas-wrap" id="editWrap">
+              <canvas id="editCanvas"></canvas>
+              <div class="slot-layer" id="slotLayer"></div>
+            </div>
+          </div>
+          <p class="hint">Klik kotak di frame, lalu klik foto di samping (atau tarik fotonya) untuk mengganti.</p>
+        </div>
+        <aside class="edit-side">
+          <div class="thumbs" id="editThumbs"></div>
+          <button type="button" class="pill" id="btnEditNext">Next</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== 6. HASIL ========== -->
+    <section class="view" id="view-result" data-theme="light">
+      <div class="spin-orns" id="spinOrns" aria-hidden="true"></div>
+      <div class="result">
+        <div class="result-copy">
+          <h2>CULTURE LIVES ON!</h2>
+          <p>Take a piece of culture wherever you go.</p>
+        </div>
+        <div class="result-card">
+          <canvas id="resultCanvas"></canvas>
+          <button type="button" class="pill" id="btnDownload">Download</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- POP UP: CHOOSE YOUR FRAME -->
+  <div class="modal" id="frameModal" aria-hidden="true">
+    <div class="modal-card frame-modal" role="dialog" aria-label="Choose your frame">
+      <h3>CHOOSE YOUR FRAME!</h3>
+      <button type="button" class="close" data-close aria-label="Tutup">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div class="frame-options">
+        <div class="frame-card f1"><canvas id="fp1"></canvas><button type="button" class="pill" data-frame="1">Try</button></div>
+        <div class="frame-card f2"><canvas id="fp2"></canvas><button type="button" class="pill" data-frame="2">Try</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP UP: DOWNLOAD / QR -->
+  <div class="modal" id="qrModal" aria-hidden="true">
+    <div class="modal-card qr-modal" role="dialog" aria-label="Simpan hasil">
+      <h3>SAVE YOUR CULTURE</h3>
+      <button type="button" class="close" data-close aria-label="Tutup">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <p class="qr-note" id="qrNote">Menyiapkan file…</p>
+      <a class="pill pill-link" id="qrDirect" download hidden>Download di perangkat ini</a>
+    </div>
+  </div>
+
+  <!-- POP UP: CONTACT -->
+  <div class="modal" id="contactModal" aria-hidden="true">
+    <div class="modal-card contact-modal" role="dialog" aria-label="Contact">
+      <h3>CONTACT</h3>
+      <button type="button" class="close" data-close aria-label="Tutup">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <p>Punya pertanyaan atau ingin berkolaborasi dengan CULTURA?</p>
+      <p>
+        <a href="mailto:bellencecreative@gmail.com">bellencecreative@gmail.com</a><br>
+        <a href="https://www.instagram.com/at.bellence?stkn=aDlhb3ppMG05dGV4" target="_blank" rel="noopener">@at.bellence</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="assets-data.js?v=20261130"></script>
+  <script src="script.js?v=20261130"></script>
+</body>
+</html>
